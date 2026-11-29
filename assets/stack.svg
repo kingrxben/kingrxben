@@ -1,112 +1,14 @@
-<svg width="880" height="200" viewBox="0 0 880 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <style>
-      .sans {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-      }
-      .mono {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      }
-    </style>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="230" viewBox="0 0 840 230" role="img" aria-label="Stack. FRONT: Next.js / React, TypeScript, Tailwind · shadcn, Astro, GSAP · Lenis. BACK: Supabase · RLS, Zod, Solana · Anchor, Laravel · PHP, Flask · MySQL · C#. IA + HERRAMIENTAS: Claude Code, Codex, ElevenLabs, Git · GitFlow · Jira, Vercel">
+<style>
+text{font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;fill:#e6e9ee}
+.c{font-family:'IBM Plex Sans Condensed','Roboto Condensed','Arial Narrow',Arial,sans-serif;font-weight:600}.d{fill:rgba(230,233,238,.55)}.a{fill:#5b9cff}.k{fill:#10151d}
+.h{font-size:9.5px;letter-spacing:1.6px}
+.ln{fill:none;stroke:#e6e9ee;stroke-width:1.5}.al{fill:none;stroke:#5b9cff;stroke-width:1.5}.dl{fill:none;stroke:rgba(230,233,238,.55);stroke-width:1}
 
-  <!-- Outer plate (matches header.svg) -->
-  <rect x="0.5" y="0.5" width="879" height="199" rx="6" fill="#09090B" stroke="#27272A" stroke-width="1"/>
-
-  <!-- Architectural hairlines -->
-  <line x1="440" y1="0" x2="440" y2="200" stroke="#1F1F23" stroke-width="1"/>
-  <line x1="0" y1="100" x2="880" y2="100" stroke="#1F1F23" stroke-width="1"/>
-
-  <!-- QUADRANT 1: Interfaz (Crimson outline) -->
-  <circle cx="24" cy="24" r="3" fill="#DC2626"/>
-  <text x="36" y="28" fill="#F4F4F0" font-size="10.5" font-weight="600" letter-spacing="1.4" class="mono">01 / INTERFAZ</text>
-
-  <g transform="translate(20, 42)" font-size="11.5" font-weight="500" class="sans">
-    <rect x="0" y="0" width="64" height="24" rx="4" fill="#09090B" stroke="#DC2626" stroke-opacity="0.75"/>
-    <text x="32" y="16" text-anchor="middle" fill="#F4F4F0">Next.js</text>
-
-    <rect x="72" y="0" width="58" height="24" rx="4" fill="#09090B" stroke="#DC2626" stroke-opacity="0.75"/>
-    <text x="101" y="16" text-anchor="middle" fill="#F4F4F0">React</text>
-
-    <rect x="138" y="0" width="56" height="24" rx="4" fill="#09090B" stroke="#DC2626" stroke-opacity="0.75"/>
-    <text x="166" y="16" text-anchor="middle" fill="#F4F4F0">Astro</text>
-
-    <rect x="202" y="0" width="82" height="24" rx="4" fill="#09090B" stroke="#DC2626" stroke-opacity="0.75"/>
-    <text x="243" y="16" text-anchor="middle" fill="#F4F4F0">TypeScript</text>
-
-    <rect x="292" y="0" width="76" height="24" rx="4" fill="#09090B" stroke="#27272A"/>
-    <text x="330" y="16" text-anchor="middle" fill="#D4D4D8">Tailwind</text>
-
-    <rect x="0" y="31" width="78" height="22" rx="4" fill="#09090B" stroke="#27272A"/>
-    <text x="39" y="46" text-anchor="middle" fill="#A1A1AA" font-size="11">shadcn/ui</text>
-
-    <rect x="86" y="31" width="56" height="22" rx="4" fill="#09090B" stroke="#27272A"/>
-    <text x="114" y="46" text-anchor="middle" fill="#A1A1AA" font-size="11">GSAP</text>
-  </g>
-
-  <!-- QUADRANT 2: Lógica y Datos (Crimson/neutral outline) -->
-  <circle cx="464" cy="24" r="3" fill="#DC2626"/>
-  <text x="476" y="28" fill="#F4F4F0" font-size="10.5" font-weight="600" letter-spacing="1.4" class="mono">02 / LÓGICA Y DATOS</text>
-
-  <g transform="translate(460, 42)" font-size="11.5" font-weight="500" class="sans">
-    <rect x="0" y="0" width="62" height="24" rx="4" fill="#09090B" stroke="#DC2626" stroke-opacity="0.75"/>
-    <text x="31" y="16" text-anchor="middle" fill="#F4F4F0">Python</text>
-
-    <rect x="70" y="0" width="54" height="24" rx="4" fill="#09090B" stroke="#DC2626" stroke-opacity="0.75"/>
-    <text x="97" y="16" text-anchor="middle" fill="#F4F4F0">Flask</text>
-
-    <rect x="132" y="0" width="80" height="24" rx="4" fill="#09090B" stroke="#DC2626" stroke-opacity="0.75"/>
-    <text x="172" y="16" text-anchor="middle" fill="#F4F4F0">Supabase</text>
-
-    <rect x="220" y="0" width="50" height="24" rx="4" fill="#09090B" stroke="#27272A"/>
-    <text x="245" y="16" text-anchor="middle" fill="#D4D4D8">PHP</text>
-
-    <rect x="278" y="0" width="66" height="24" rx="4" fill="#09090B" stroke="#27272A"/>
-    <text x="311" y="16" text-anchor="middle" fill="#D4D4D8">Laravel</text>
-
-    <rect x="0" y="31" width="44" height="22" rx="4" fill="#09090B" stroke="#27272A"/>
-    <text x="22" y="46" text-anchor="middle" fill="#A1A1AA" font-size="11">C#</text>
-
-    <rect x="52" y="31" width="66" height="22" rx="4" fill="#09090B" stroke="#27272A"/>
-    <text x="85" y="46" text-anchor="middle" fill="#A1A1AA" font-size="11">MySQL</text>
-
-    <rect x="126" y="31" width="48" height="22" rx="4" fill="#09090B" stroke="#27272A"/>
-    <text x="150" y="46" text-anchor="middle" fill="#A1A1AA" font-size="11">Zod</text>
-  </g>
-
-  <!-- QUADRANT 3: Calidad y Proceso -->
-  <circle cx="24" cy="124" r="3" fill="#DC2626"/>
-  <text x="36" y="128" fill="#F4F4F0" font-size="10.5" font-weight="600" letter-spacing="1.4" class="mono">03 / CALIDAD Y PROCESO</text>
-
-  <g transform="translate(20, 144)" font-size="11.5" font-weight="500" class="sans">
-    <rect x="0" y="0" width="56" height="24" rx="4" fill="#09090B" stroke="#DC2626" stroke-opacity="0.75"/>
-    <text x="28" y="16" text-anchor="middle" fill="#F4F4F0">Vitest</text>
-
-    <rect x="64" y="0" width="80" height="24" rx="4" fill="#09090B" stroke="#DC2626" stroke-opacity="0.75"/>
-    <text x="104" y="16" text-anchor="middle" fill="#F4F4F0">Playwright</text>
-
-    <rect x="152" y="0" width="90" height="24" rx="4" fill="#09090B" stroke="#27272A"/>
-    <text x="197" y="16" text-anchor="middle" fill="#D4D4D8">QA / Testing</text>
-
-    <rect x="250" y="0" width="66" height="24" rx="4" fill="#09090B" stroke="#27272A"/>
-    <text x="283" y="16" text-anchor="middle" fill="#A1A1AA">GitFlow</text>
-
-    <rect x="324" y="0" width="48" height="24" rx="4" fill="#09090B" stroke="#27272A"/>
-    <text x="348" y="16" text-anchor="middle" fill="#A1A1AA">Jira</text>
-  </g>
-
-  <!-- QUADRANT 4: IA y Redes -->
-  <circle cx="464" cy="124" r="3" fill="#DC2626"/>
-  <text x="476" y="128" fill="#F4F4F0" font-size="10.5" font-weight="600" letter-spacing="1.4" class="mono">04 / IA Y REDES</text>
-
-  <g transform="translate(460, 144)" font-size="11.5" font-weight="500" class="sans">
-    <rect x="0" y="0" width="94" height="24" rx="4" fill="#09090B" stroke="#DC2626" stroke-opacity="0.75"/>
-    <text x="47" y="16" text-anchor="middle" fill="#F4F4F0">Claude Code</text>
-
-    <rect x="102" y="0" width="102" height="24" rx="4" fill="#09090B" stroke="#DC2626" stroke-opacity="0.75"/>
-    <text x="153" y="16" text-anchor="middle" fill="#F4F4F0">OpenAI Codex</text>
-
-    <rect x="212" y="0" width="136" height="24" rx="4" fill="#09090B" stroke="#27272A"/>
-    <text x="280" y="16" text-anchor="middle" fill="#D4D4D8">Cisco Packet Tracer</text>
-  </g>
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="rgba(230,233,238,.06)"/></pattern></defs>
+<rect width="840" height="230" fill="#1d2024"/><rect width="840" height="230" fill="url(#g)"/>
+<rect class="ln" x="16" y="16" width="808" height="198"/>
+<text class="h" x="32" y="46"><tspan class="a">DEPENDENCIAS</tspan><tspan class="d"> · ●●● USO DIARIO</tspan></text><line class="dl" x1="280" y1="43" x2="808" y2="43" stroke-dasharray="3 3"/><rect class="ln" x="32.0" y="60" width="252.0" height="138"/><line class="ln" x1="32.0" y1="86" x2="284.0" y2="86"/><text class="h" x="42.0" y="78" style="font-size:9.5px">FRONT</text><text class="a" x="274.0" y="78" text-anchor="end" style="font-size:10px">01</text><text x="42.0" y="106">Next.js / React</text><text class="a" x="274.0" y="106" text-anchor="end" style="letter-spacing:1px">●●●</text><text x="42.0" y="126">TypeScript</text><text class="a" x="274.0" y="126" text-anchor="end" style="letter-spacing:1px">●●●</text><text x="42.0" y="146">Tailwind · shadcn</text><text class="a" x="274.0" y="146" text-anchor="end" style="letter-spacing:1px">●●●</text><text x="42.0" y="166">Astro</text><text class="a" x="274.0" y="166" text-anchor="end" style="letter-spacing:1px">●●○</text><text x="42.0" y="186">GSAP · Lenis</text><text class="a" x="274.0" y="186" text-anchor="end" style="letter-spacing:1px">●●○</text><rect class="ln" x="294.0" y="60" width="252.0" height="138"/><line class="ln" x1="294.0" y1="86" x2="546.0" y2="86"/><text class="h" x="304.0" y="78" style="font-size:9.5px">BACK</text><text class="a" x="536.0" y="78" text-anchor="end" style="font-size:10px">02</text><text x="304.0" y="106">Supabase · RLS</text><text class="a" x="536.0" y="106" text-anchor="end" style="letter-spacing:1px">●●●</text><text x="304.0" y="126">Zod</text><text class="a" x="536.0" y="126" text-anchor="end" style="letter-spacing:1px">●●○</text><text x="304.0" y="146">Solana · Anchor</text><text class="a" x="536.0" y="146" text-anchor="end" style="letter-spacing:1px">●○○</text><text x="304.0" y="166">Laravel · PHP</text><text class="a" x="536.0" y="166" text-anchor="end" style="letter-spacing:1px">●○○</text><text x="304.0" y="186">Flask · MySQL · C#</text><text class="a" x="536.0" y="186" text-anchor="end" style="letter-spacing:1px">●○○</text><rect class="ln" x="556.0" y="60" width="252.0" height="138"/><line class="ln" x1="556.0" y1="86" x2="808.0" y2="86"/><text class="h" x="566.0" y="78" style="font-size:9.5px">IA + HERRAMIENTAS</text><text class="a" x="798.0" y="78" text-anchor="end" style="font-size:10px">03</text><text x="566.0" y="106">Claude Code</text><text class="a" x="798.0" y="106" text-anchor="end" style="letter-spacing:1px">●●●</text><text x="566.0" y="126">Codex</text><text class="a" x="798.0" y="126" text-anchor="end" style="letter-spacing:1px">●●●</text><text x="566.0" y="146">ElevenLabs</text><text class="a" x="798.0" y="146" text-anchor="end" style="letter-spacing:1px">●○○</text><text x="566.0" y="166">Git · GitFlow · Jira</text><text class="a" x="798.0" y="166" text-anchor="end" style="letter-spacing:1px">●●●</text><text x="566.0" y="186">Vercel</text><text class="a" x="798.0" y="186" text-anchor="end" style="letter-spacing:1px">●●○</text>
 </svg>
