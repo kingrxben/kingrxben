@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="381" viewBox="0 0 640 290" role="img" aria-label="Demo de Remedio Seguro: la persona pide losartán por voz, el agente compara Cruz Verde (1.890 pesos) y Salcobrand (2.287), pregunta si comprar, recibe un sí, y el programa en Solana revisa cinco reglas antes de pagar en devnet.">
+<style>
+  .bg{fill:#1d2024}.ink{fill:#e6e9ee}.dim{fill:rgba(230,233,238,.55)}.acc{fill:#5b9cff}.line{stroke:#e6e9ee;fill:none;stroke-width:1.5}.aline{stroke:#5b9cff;fill:none;stroke-width:1.5}
+  text{font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px}
+  .h{font-size:9px;letter-spacing:1.6px}.big{font-size:13px;font-weight:600}
+  .s{opacity:0;animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:linear}
+  .a1{animation-name:a1}.a2{animation-name:a2}.a3{animation-name:a3}.a4{animation-name:a4}.a5{animation-name:a5}.a6{animation-name:a6}
+  .r1{animation-name:r1}.r2{animation-name:r2}.r3{animation-name:r3}.r4{animation-name:r4}.r5{animation-name:r5}.pay{animation-name:pay}
+  @keyframes a1{0%,2%{opacity:0}4%,94%{opacity:1}100%{opacity:0}}
+  @keyframes a2{0%,12%{opacity:0}14%,94%{opacity:1}100%{opacity:0}}
+  @keyframes a3{0%,20%{opacity:0}22%,94%{opacity:1}100%{opacity:0}}
+  @keyframes a4{0%,32%{opacity:0}34%,94%{opacity:1}100%{opacity:0}}
+  @keyframes a5{0%,42%{opacity:0}44%,94%{opacity:1}100%{opacity:0}}
+  @keyframes a6{0%,48%{opacity:0}50%,94%{opacity:1}100%{opacity:0}}
+  @keyframes r1{0%,54%{opacity:0}55%,94%{opacity:1}100%{opacity:0}}
+  @keyframes r2{0%,58%{opacity:0}59%,94%{opacity:1}100%{opacity:0}}
+  @keyframes r3{0%,62%{opacity:0}63%,94%{opacity:1}100%{opacity:0}}
+  @keyframes r4{0%,66%{opacity:0}67%,94%{opacity:1}100%{opacity:0}}
+  @keyframes r5{0%,70%{opacity:0}71%,94%{opacity:1}100%{opacity:0}}
+  @keyframes pay{0%,77%{opacity:0}80%,94%{opacity:1}100%{opacity:0}}
+  .bud{transform-box:fill-box;transform-origin:left;animation:bud 12s linear infinite}
+  @keyframes bud{0%,76%{transform:scaleX(.62)}82%,100%{transform:scaleX(.81)}}
+  .w{transform-box:fill-box;transform-origin:center;animation:wv .5s ease-in-out infinite alternate}
+  .w:nth-child(2){animation-delay:-.1s}.w:nth-child(3){animation-delay:-.25s}.w:nth-child(4){animation-delay:-.35s}.w:nth-child(5){animation-delay:-.15s}
+  @keyframes wv{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+  .live{animation:lv 1.2s steps(1) infinite}@keyframes lv{50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){.s{animation:none;opacity:1}.bud{animation:none;transform:scaleX(.81)}.w,.live{animation:none}}
+</style>
+<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="rgba(230,233,238,.06)"/></pattern></defs>
+<rect class="bg" width="640" height="290"/><rect width="640" height="290" fill="url(#g)"/>
+
+<text class="acc h" x="16" y="22">HACKATÓN · GANADORES</text>
+<text class="dim h" x="624" y="22" text-anchor="end">DEV3PACK GLOBAL HACKATHON · 27–29 NOV 2026</text>
+
+<rect class="line" x="16" y="34" width="318" height="240"/>
+<text class="dim h" x="28" y="52">VOZ · AGENTE ELEVENLABS</text>
+<circle class="acc live" cx="312" cy="49" r="3.5"/><text class="dim h" x="304" y="52" text-anchor="end">EN LLAMADA</text>
+
+<g class="s a1">
+  <rect x="160" y="64" width="162" height="26" rx="13" fill="#5b9cff"/>
+  <text x="241" y="81" text-anchor="middle" fill="#10151d">Necesito mi losartán</text>
+  <g fill="#5b9cff"><rect class="w" x="134" y="70" width="3" height="14"/><rect class="w" x="139" y="67" width="3" height="20"/><rect class="w" x="144" y="72" width="3" height="10"/><rect class="w" x="149" y="68" width="3" height="18"/><rect class="w" x="154" y="71" width="3" height="12"/></g>
+</g>
+<g class="s a2">
+  <rect class="line" x="28" y="100" width="196" height="26" rx="13"/>
+  <text class="ink" x="42" y="117">Comparo 2 farmacias…</text>
+</g>
+<g class="s a3">
+  <rect class="aline" x="28" y="134" width="294" height="24"/>
+  <text class="ink big" x="38" y="150">Cruz Verde</text><text class="acc big" x="232" y="150" text-anchor="end">$1.890</text><text class="acc" x="312" y="150" text-anchor="end">✓ stock</text>
+  <text class="dim" x="38" y="176">Salcobrand</text><text class="dim" x="232" y="176" text-anchor="end">$2.287</text><text class="dim" x="312" y="176" text-anchor="end">+21%</text>
+</g>
+<g class="s a4">
+  <rect class="line" x="28" y="190" width="260" height="26" rx="13"/>
+  <text class="ink" x="42" y="207">Cruz Verde, $1.890. ¿Lo compro?</text>
+</g>
+<g class="s a5">
+  <rect x="262" y="226" width="60" height="26" rx="13" fill="#5b9cff"/>
+  <text x="292" y="243" text-anchor="middle" fill="#10151d" font-weight="600">Sí</text>
+  <g fill="#5b9cff"><rect class="w" x="236" y="232" width="3" height="14"/><rect class="w" x="241" y="229" width="3" height="20"/><rect class="w" x="246" y="234" width="3" height="10"/><rect class="w" x="251" y="230" width="3" height="18"/><rect class="w" x="256" y="233" width="3" height="12"/></g>
+</g>
+
+<g class="s a6"><path class="aline" d="M336 154 H352 M346 149 L352 154 L346 159"/></g>
+
+<rect class="line" x="354" y="34" width="270" height="240"/>
+<text class="dim h" x="366" y="52">PROGRAMA SOLANA · POLÍTICA FAMILIAR</text>
+<text class="dim" x="366" y="78">agente autorizado</text><text class="s r1 acc" x="612" y="78" text-anchor="end">✓</text>
+<text class="dim" x="366" y="100">farmacia permitida</text><text class="s r2 acc" x="612" y="100" text-anchor="end">✓</text>
+<text class="dim" x="366" y="122">medicamento permitido</text><text class="s r3 acc" x="612" y="122" text-anchor="end">✓</text>
+<text class="dim" x="366" y="144">bajo el tope por compra</text><text class="s r4 acc" x="612" y="144" text-anchor="end">✓</text>
+<text class="dim" x="366" y="166">dentro del presupuesto</text><text class="s r5 acc" x="612" y="166" text-anchor="end">✓</text>
+<text class="dim h" x="366" y="192">PRESUPUESTO DEL MES</text>
+<rect x="366" y="198" width="246" height="8" fill="rgba(230,233,238,.12)"/>
+<rect class="bud" x="366" y="198" width="246" height="8" fill="#5b9cff"/>
+<g class="s pay">
+  <rect x="366" y="220" width="246" height="40" fill="#5b9cff"/>
+  <text x="378" y="238" fill="#10151d" font-weight="600" font-size="12">PAGADO · devnet</text>
+  <text x="378" y="252" fill="#10151d" font-size="10">tx 5h2hEx…dWuA</text>
+  <text x="600" y="245" fill="#10151d" font-size="18" text-anchor="end">✓</text>
+</g>
+<text class="dim h" x="16" y="286">LA IA PROPONE · LA PERSONA CONFIRMA · SOLANA DECIDE SI SE PUEDE PAGAR</text>
+</svg>
