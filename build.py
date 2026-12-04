@@ -249,16 +249,9 @@ def estadisticas():
     anio = dt.date.today().year
     cal = graphql(QUERY_ANIO, u=USER, f=f"{anio}-01-01T00:00:00Z")["data"]["user"]["contributionsCollection"]["contributionCalendar"]
     dias = [d for w in cal["weeks"] for d in w["contributionDays"] if d["date"].startswith(str(anio))]
-    activos = sum(1 for d in dias if d["contributionCount"])
-    racha = mejor_racha = 0
-    for d in dias:
-        racha = racha + 1 if d["contributionCount"] else 0
-        mejor_racha = max(mejor_racha, racha)
     pico = max(dias, key=lambda d: d["contributionCount"]) if dias else {"contributionCount": 0}
     datos = [(f"CONTRIBUCIONES {anio}", f"{cal['totalContributions']:,}".replace(",", "."), ACC[1:]),
-             ("DÍAS ACTIVOS", str(activos), "e6e9ee"),
-             ("RACHA", f"{mejor_racha} días", "e6e9ee"),
-             ("MEJOR DÍA", str(pico["contributionCount"]), "e6e9ee")]
+             ("MEJOR DÍA", f"{pico['contributionCount']} contribuciones", "e6e9ee")]
     q = lambda t: urllib.parse.quote(t.replace("-", "--").replace("_", "__"))
     badges = "\n".join(
         f'<img src="https://img.shields.io/badge/{q(k)}-{q(v)}-{c}?style=flat-square&labelColor=2a2e34" alt="{e(k.capitalize())}: {e(v)}" />'

@@ -21,22 +21,42 @@ Ahora construyendo **Kiza Booking**.
 
 #### Stack
 
-**Front** &nbsp;<sub>+ shadcn/ui · GSAP</sub><br />
-<img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,astro" height="30" alt="Next.js, React, TypeScript, Tailwind, Astro" />
+<table>
+<tr>
+<td valign="top" width="50%">
 
-**Back** &nbsp;<sub>+ Zod · Solana/Anchor</sub><br />
-<img src="https://skillicons.dev/icons?i=supabase,laravel,flask,py,mysql,cs,rust" height="30" alt="Supabase, Laravel, Flask, Python, MySQL, C#, Rust" />
+<b>Front</b>
 
-**Herramientas e IA** &nbsp;<sub>+ Claude Code · Codex · ElevenLabs</sub><br />
-<img src="https://skillicons.dev/icons?i=git,github,vercel,jira" height="30" alt="Git, GitHub, Vercel, Jira" />
+<img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,astro" height="30" alt="Next.js, React, TypeScript, Tailwind, Astro" /><br />
+<sub>+ shadcn/ui · GSAP</sub>
+
+</td>
+<td valign="top" width="50%">
+
+<b>Back</b>
+
+<img src="https://skillicons.dev/icons?i=supabase,laravel,flask,py,mysql,cs,rust" height="30" alt="Supabase, Laravel, Flask, Python, MySQL, C#, Rust" /><br />
+<sub>+ Zod · Solana/Anchor</sub>
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+<b>Herramientas e IA</b>
+
+<img src="https://skillicons.dev/icons?i=git,github,vercel" height="30" alt="Git, GitHub, Vercel" /><br />
+<sub>+ Jira · Claude Code · Codex · ElevenLabs</sub>
+
+</td>
+</tr>
+</table>
 
 #### Este año
 
 <!-- stats:inicio -->
-<img src="https://img.shields.io/badge/CONTRIBUCIONES%202026-999-5b9cff?style=flat-square&labelColor=2a2e34" alt="Contribuciones 2026: 999" />
-<img src="https://img.shields.io/badge/D%C3%8DAS%20ACTIVOS-52-e6e9ee?style=flat-square&labelColor=2a2e34" alt="Días activos: 52" />
-<img src="https://img.shields.io/badge/RACHA-8%20d%C3%ADas-e6e9ee?style=flat-square&labelColor=2a2e34" alt="Racha: 8 días" />
-<img src="https://img.shields.io/badge/MEJOR%20D%C3%8DA-108-e6e9ee?style=flat-square&labelColor=2a2e34" alt="Mejor día: 108" />
+<img src="https://img.shields.io/badge/CONTRIBUCIONES%202026-1.000-5b9cff?style=flat-square&labelColor=2a2e34" alt="Contribuciones 2026: 1.000" />
+<img src="https://img.shields.io/badge/MEJOR%20D%C3%8DA-108%20contribuciones-e6e9ee?style=flat-square&labelColor=2a2e34" alt="Mejor día: 108 contribuciones" />
 <!-- stats:fin -->
 
 <sub>Incluye repos privados · se actualiza a diario</sub>
