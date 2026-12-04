@@ -23,7 +23,7 @@ Ahora construyendo **Kiza Booking**.
 
 <table>
 <tr>
-<td valign="top" width="390">
+<td valign="top" width="422">
 
 <b>Front</b>
 
@@ -31,7 +31,7 @@ Ahora construyendo **Kiza Booking**.
 <sub>+ shadcn/ui · GSAP</sub>
 
 </td>
-<td valign="top" width="390">
+<td valign="top" width="422">
 
 <b>Back</b>
 
