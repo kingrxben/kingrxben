@@ -253,9 +253,9 @@ def estadisticas():
     datos = [(f"CONTRIBUCIONES {anio}", f"{cal['totalContributions']:,}".replace(",", "."), ACC[1:]),
              ("MEJOR DÍA", f"{pico['contributionCount']} contribuciones", "e6e9ee")]
     q = lambda t: urllib.parse.quote(t.replace("-", "--").replace("_", "__"))
-    badges = "\n".join(
+    badges = "<p>" + "&nbsp;".join(
         f'<img src="https://img.shields.io/badge/{q(k)}-{q(v)}-{c}?style=flat-square&labelColor=2a2e34" alt="{e(k.capitalize())}: {e(v)}" />'
-        for k, v, c in datos)
+        for k, v, c in datos) + "</p>"   # una sola línea: GitHub los deja en fila
     readme = os.path.join(os.path.dirname(OUT), "README.md")
     with open(readme, encoding="utf-8") as f:
         txt = f.read()

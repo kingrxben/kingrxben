@@ -23,7 +23,7 @@ Ahora construyendo **Kiza Booking**.
 
 <table>
 <tr>
-<td valign="top" width="50%">
+<td valign="top" width="380">
 
 <b>Front</b>
 
@@ -31,7 +31,7 @@ Ahora construyendo **Kiza Booking**.
 <sub>+ shadcn/ui · GSAP</sub>
 
 </td>
-<td valign="top" width="50%">
+<td valign="top" width="380">
 
 <b>Back</b>
 
@@ -55,8 +55,7 @@ Ahora construyendo **Kiza Booking**.
 #### Este año
 
 <!-- stats:inicio -->
-<img src="https://img.shields.io/badge/CONTRIBUCIONES%202026-1.000-5b9cff?style=flat-square&labelColor=2a2e34" alt="Contribuciones 2026: 1.000" />
-<img src="https://img.shields.io/badge/MEJOR%20D%C3%8DA-108%20contribuciones-e6e9ee?style=flat-square&labelColor=2a2e34" alt="Mejor día: 108 contribuciones" />
+<p><img src="https://img.shields.io/badge/CONTRIBUCIONES%202026-1.001-5b9cff?style=flat-square&labelColor=2a2e34" alt="Contribuciones 2026: 1.001" />&nbsp;<img src="https://img.shields.io/badge/MEJOR%20D%C3%8DA-108%20contribuciones-e6e9ee?style=flat-square&labelColor=2a2e34" alt="Mejor día: 108 contribuciones" /></p>
 <!-- stats:fin -->
 
 <sub>Incluye repos privados · se actualiza a diario</sub>
