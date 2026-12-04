@@ -2,7 +2,8 @@
 """Genera los SVG del perfil (estilo plano técnico, grafito).
 
     python3 build.py              # todo
-    python3 build.py actividad    # solo el gráfico de contribuciones
+    python3 build.py demo         # solo la mini demo de la hackatón
+    python3 build.py actividad    # solo contribuciones (gráfico + estadísticas del año)
 
 El contenido vive en DATOS, abajo: para cambiar un texto, edítalo ahí y vuelve
 a correr el script. Las contribuciones se leen de la API de GitHub con
@@ -15,6 +16,7 @@ import os
 import subprocess
 import sys
 import textwrap
+import urllib.parse
 import urllib.request
 
 USER = "kingrxben"
@@ -221,18 +223,54 @@ QUERY = ('query($u:String!){user(login:$u){contributionsCollection{contributionC
          'totalContributions weeks{contributionDays{date contributionCount}}}}}}')
 
 
-def calendario():
+QUERY_ANIO = ('query($u:String!,$f:DateTime!){user(login:$u){contributionsCollection(from:$f){'
+              'contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}')
+
+
+def graphql(query, **vars):
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     if token:
         req = urllib.request.Request("https://api.github.com/graphql",
-                                     data=json.dumps({"query": QUERY, "variables": {"u": USER}}).encode(),
+                                     data=json.dumps({"query": query, "variables": vars}).encode(),
                                      headers={"Authorization": f"bearer {token}", "Content-Type": "application/json"})
-        data = json.load(urllib.request.urlopen(req, timeout=30))
-    else:
-        out = subprocess.run(["gh", "api", "graphql", "-f", f"query={QUERY}", "-f", f"u={USER}"],
-                             capture_output=True, text=True, check=True).stdout
-        data = json.loads(out)
-    return data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+        return json.load(urllib.request.urlopen(req, timeout=30))
+    args = ["gh", "api", "graphql", "-f", f"query={query}"]
+    for k, v in vars.items():
+        args += ["-f", f"{k}={v}"]
+    return json.loads(subprocess.run(args, capture_output=True, text=True, check=True).stdout)
+
+
+def calendario():
+    return graphql(QUERY, u=USER)["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+
+
+def estadisticas():
+    """Badges con las contribuciones del año en curso (incluye las privadas), escritos en el README."""
+    anio = dt.date.today().year
+    cal = graphql(QUERY_ANIO, u=USER, f=f"{anio}-01-01T00:00:00Z")["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    dias = [d for w in cal["weeks"] for d in w["contributionDays"] if d["date"].startswith(str(anio))]
+    activos = sum(1 for d in dias if d["contributionCount"])
+    racha = mejor_racha = 0
+    for d in dias:
+        racha = racha + 1 if d["contributionCount"] else 0
+        mejor_racha = max(mejor_racha, racha)
+    pico = max(dias, key=lambda d: d["contributionCount"]) if dias else {"contributionCount": 0}
+    datos = [(f"CONTRIBUCIONES {anio}", f"{cal['totalContributions']:,}".replace(",", "."), ACC[1:]),
+             ("DÍAS ACTIVOS", str(activos), "e6e9ee"),
+             ("RACHA", f"{mejor_racha} días", "e6e9ee"),
+             ("MEJOR DÍA", str(pico["contributionCount"]), "e6e9ee")]
+    q = lambda t: urllib.parse.quote(t.replace("-", "--").replace("_", "__"))
+    badges = "\n".join(
+        f'<img src="https://img.shields.io/badge/{q(k)}-{q(v)}-{c}?style=flat-square&labelColor=2a2e34" alt="{e(k.capitalize())}: {e(v)}" />'
+        for k, v, c in datos)
+    readme = os.path.join(os.path.dirname(OUT), "README.md")
+    with open(readme, encoding="utf-8") as f:
+        txt = f.read()
+    ini, fin = "<!-- stats:inicio -->", "<!-- stats:fin -->"
+    i, j = txt.index(ini) + len(ini), txt.index(fin)
+    with open(readme, "w", encoding="utf-8") as f:
+        f.write(txt[:i] + "\n" + badges + "\n" + txt[j:])
+    print("README.md  stats actualizadas")
 
 
 def actividad():
@@ -271,8 +309,94 @@ def actividad():
     write("actividad.svg", svg(int(yb + 32), body, css, f"Actividad en GitHub: {total} contribuciones en los últimos 12 meses."))
 
 
+
+# ------------------------------------------------------------------ demo ----
+def demo():
+    """Mini demo animada de Remedio Seguro (hackatón). Estilo sobrio tipo GitHub."""
+    T = 14.0                                     # duración del ciclo, en segundos
+    BGd, CARD, LINE, TXT, MUT = "#0d1117", "#161b22", "#30363d", "#e6edf3", "#8b949e"
+    BLUE, GREEN = "#1f6feb", "#3fb950"
+    SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
+    MONO_ = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+    css, n = [], [0]
+
+    def aparece(t, hasta=None):
+        """Clase CSS: entra en t (s) y se queda hasta el final del ciclo (o hasta `hasta`)."""
+        n[0] += 1
+        a, b = t / T * 100, (t + .35) / T * 100
+        fin = (hasta / T * 100, (hasta + .3) / T * 100) if hasta else (91, 95)
+        css.append(f".k{n[0]}{{animation:k{n[0]} {T}s ease-out infinite}}"
+                   f"@keyframes k{n[0]}{{0%,{a:.1f}%{{opacity:0;transform:translateY(6px)}}"
+                   f"{b:.1f}%,{fin[0]:.1f}%{{opacity:1;transform:none}}{fin[1]:.1f}%,100%{{opacity:0}}}}")
+        return f"k{n[0]}"
+
+    def burbuja(x, y, w, h, txt, usuario, t, extra=""):
+        fill, stroke, col = (BLUE, "none", "#fff") if usuario else (CARD, LINE, TXT)
+        return (f'<g class="{aparece(t)}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" stroke="{stroke}"/>'
+                f'<text x="{x + 14}" y="{y + 21}" fill="{col}" font-size="13">{e(txt)}</text>{extra}</g>')
+
+    b = []
+    # encabezado
+    b.append(f'<circle cx="34" cy="28" r="10" fill="{BLUE}"/><path d="M29.5 28h9M34 23.5v9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>'
+             f'<text x="52" y="33" fill="{TXT}" font-size="14" font-weight="600">Remedio Seguro</text>'
+             f'<text x="168" y="33" fill="{MUT}" font-size="12">agente de voz · demo</text>'
+             f'<rect x="716" y="16" width="100" height="24" rx="12" fill="none" stroke="{LINE}"/>'
+             f'<circle class="pulso" cx="732" cy="28" r="4" fill="{GREEN}"/>'
+             f'<text x="742" y="32" fill="{TXT}" font-size="11.5">En llamada</text>'
+             f'<line x1="0" y1="52" x2="840" y2="52" stroke="{LINE}"/>')
+    # conversación (izquierda)
+    onda = "".join(f'<rect class="onda" style="animation-delay:{i*.12:.2f}s" x="{392 + i*5}" y="78" width="2.5" height="10" rx="1.2" fill="#fff"/>' for i in range(5))
+    b.append(burbuja(228, 68, 200, 32, "Necesito mi losartán", True, .6, onda))
+    puntos = "".join(f'<circle class="tipeo" style="animation-delay:{i*.18:.2f}s" cx="{46 + i*10}" cy="128" r="3" fill="{MUT}"/>' for i in range(3))
+    b.append(f'<g class="{aparece(1.4, 2.3)}"><rect x="24" y="112" width="64" height="32" rx="12" fill="{CARD}" stroke="{LINE}"/>{puntos}</g>')
+    b.append(f'<g class="{aparece(2.5)}"><rect x="24" y="112" width="300" height="92" rx="12" fill="{CARD}" stroke="{LINE}"/>'
+             f'<text x="38" y="133" fill="{TXT}" font-size="13">Comparé 2 farmacias:</text></g>')
+    b.append(f'<g class="{aparece(3.0)}"><text x="38" y="161" fill="{TXT}" font-size="13">Cruz Verde</text>'
+             f'<text x="160" y="161" fill="{TXT}" font-size="13" font-family="{MONO_}">$1.890</text></g>')
+    b.append(f'<g class="{aparece(3.8)}"><rect x="226" y="148" width="86" height="19" rx="9.5" fill="rgba(63,185,80,.15)" stroke="rgba(63,185,80,.4)"/>'
+             f'<text x="269" y="161" fill="{GREEN}" font-size="10.5" text-anchor="middle">más barato</text></g>')
+    b.append(f'<g class="{aparece(3.4)}"><text x="38" y="187" fill="{MUT}" font-size="13">Salcobrand</text>'
+             f'<text x="160" y="187" fill="{MUT}" font-size="13" font-family="{MONO_}">$2.287</text>'
+             f'<text x="226" y="187" fill="{MUT}" font-size="11">+21%</text></g>')
+    b.append(burbuja(24, 214, 238, 32, "Cruz Verde, $1.890. ¿Lo compro?", False, 4.8))
+    b.append(burbuja(312, 256, 116, 32, "Sí, cómpralo", True, 6.0))
+    # política en Solana (derecha)
+    b.append(f'<rect x="460" y="68" width="356" height="220" rx="12" fill="{CARD}" stroke="{LINE}"/>'
+             f'<text x="478" y="94" fill="{TXT}" font-size="13" font-weight="600">Política familiar</text>'
+             f'<text x="798" y="94" fill="{MUT}" font-size="11" text-anchor="end">programa en Solana</text>'
+             f'<line x1="460" y1="106" x2="816" y2="106" stroke="{LINE}"/>')
+    reglas = ["Agente autorizado", "Farmacia permitida", "Medicamento permitido", "Bajo el tope por compra", "Dentro del presupuesto"]
+    for i, r in enumerate(reglas):
+        y = 128 + i * 24
+        b.append(f'<circle cx="486" cy="{y - 4}" r="7" fill="none" stroke="{LINE}"/>'
+                 f'<text x="502" y="{y}" fill="{MUT}" font-size="12.5">{e(r)}</text>'
+                 f'<g class="{aparece(6.8 + i * .45)}"><circle cx="486" cy="{y - 4}" r="7" fill="{GREEN}"/>'
+                 f'<path d="M482.6 {y - 4}l2.4 2.4 4.2-4.6" fill="none" stroke="{BGd}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+                 f'<text x="502" y="{y}" fill="{TXT}" font-size="12.5">{e(r)}</text></g>')
+    b.append(f'<g class="{aparece(9.4)}"><rect x="478" y="244" width="320" height="30" rx="8" fill="rgba(63,185,80,.12)" stroke="rgba(63,185,80,.45)"/>'
+             f'<text x="492" y="263" fill="{GREEN}" font-size="12.5" font-weight="600">✓ Pagado en devnet</text>'
+             f'<text x="786" y="263" fill="{MUT}" font-size="11" text-anchor="end" font-family="{MONO_}">tx 5h2hEx…dWuA</text></g>')
+
+    estilo = ("g{transform-box:fill-box}"
+              + "".join(css)
+              + ".pulso{animation:pulso 1.6s ease-in-out infinite}@keyframes pulso{50%{opacity:.25}}"
+              + ".onda{transform-box:fill-box;transform-origin:center;animation:onda .9s ease-in-out infinite}@keyframes onda{50%{transform:scaleY(.3)}}"
+              + ".tipeo{animation:tipeo 1s ease-in-out infinite}@keyframes tipeo{50%{opacity:.2}}"
+              + "@media (prefers-reduced-motion:reduce){*{animation:none!important}}")
+    contenido = (f'<svg xmlns="http://www.w3.org/2000/svg" width="840" height="304" viewBox="0 0 840 304" font-family="{SANS}" role="img" '
+                 f'aria-label="Demo de Remedio Seguro: la persona pide losartán por voz, el agente compara Cruz Verde ($1.890) y Salcobrand ($2.287), '
+                 f'pregunta si comprar, recibe un sí, y el programa en Solana revisa cinco reglas antes de pagar en devnet.">'
+                 f'<style>{estilo}</style><rect x=".5" y=".5" width="839" height="303" rx="14" fill="{BGd}" stroke="{LINE}"/>'
+                 + "".join(b) + "</svg>\n")
+    write("demo-remedio-seguro.svg", contenido)
+
+
 if __name__ == "__main__":
     solo = sys.argv[1:]
+    if solo == ["demo"]:
+        demo()
+        sys.exit()
     if not solo or "actividad" not in solo or len(solo) > 1:
-        header(); certificaciones(); proyectos(); recorrido(); stack()
+        header(); certificaciones(); proyectos(); recorrido(); stack(); demo()
     actividad()
+    estadisticas()
